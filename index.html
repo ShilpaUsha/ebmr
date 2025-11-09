@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emotion-Based Music Recommender</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f9f9f9; }
+        h1 { color: #333; }
+        form { margin: 20px; }
+        input, button { padding: 10px; margin: 5px; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #fff; margin: 5px auto; padding: 10px; width: 300px;
+             border-radius: 5px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <nav style="background:#fff; padding:10px; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+        <a href="/" style="margin-right:12px; text-decoration:none; color:#333;">Home</a>
+        <a href="/about" style="margin-right:12px; text-decoration:none; color:#333;">About</a>
+        <a href="/contact" style="text-decoration:none; color:#333;">Contact</a>
+    </nav>
+    <h1>🎵 Emotion-Based Music Recommender</h1>
+    <form method="POST">
+        <label>How are you feeling?</label><br>
+        <input type="text" name="feeling" required>
+        <button type="submit">Get Songs</button>
+    </form>
+
+   {% if emotion %}
+    <h2>Detected Emotion: {{ emotion }}</h2>
+    <h3>Recommended Songs:</h3>
+    <ul>
+    {% for song in recommendations %}
+        <li>
+            {{ song.title }} by {{ song.artist }} <br>
+            {% if song.url %}
+            <iframe src="{{ song.url }}" width="300" height="80" frameborder="0" 
+                    allowtransparency="true" allow="encrypted-media"></iframe>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+{% endif %}
+</body>
+</html>
